@@ -26,5 +26,5 @@ nav:
   - About:
       - License and credits: about/license.md
       - Changelog: about/changelog.md
-# Rebuild the preview when the extension sources change (properdocs serve).
+        # Rebuild the preview when the extension sources change (properdocs serve).
   - Topics: topics.md

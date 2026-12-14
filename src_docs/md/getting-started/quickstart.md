@@ -18,23 +18,23 @@ See [[Getting Started]] and press ++ctrl+s++ to save.
 
 1. Pass the extension names to `markdown.markdown()`:
 
-    ```python
-    import markdown
+   ```python
+   import markdown
 
-    text = "# Notes\n\nSee [[Getting Started]] and press ++ctrl+s++ to save."
-    html = markdown.markdown(
-        text,
-        extensions=["mdx_steroids.wikilink", "mdx_steroids.keys"],
-    )
-    print(html)
-    ```
+   text = "# Notes\n\nSee [[Getting Started]] and press ++ctrl+s++ to save."
+   html = markdown.markdown(
+       text,
+       extensions=["mdx_steroids.wikilink", "mdx_steroids.keys"],
+   )
+   print(html)
+   ```
 
-2. Run the script. It prints:
+1. Run the script. It prints:
 
-    ```html
-    <h1>Notes</h1>
-    <p>See <a href="/Getting-Started/">Getting Started</a> and press <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-s">S</kbd></span> to save.</p>
-    ```
+   ```html
+   <h1>Notes</h1>
+   <p>See <a href="/Getting-Started/">Getting Started</a> and press <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-s">S</kbd></span> to save.</p>
+   ```
 
 What happened:
 
@@ -66,21 +66,22 @@ Python-Markdown has a command-line interface. It reads extension options from a
 JSON or YAML file.
 
 1. Save the Markdown as `input.md`.
-2. Save the options as `config.yml`:
 
-    ```yaml
-    mdx_steroids.wikilink:
-      base_url: /wiki/
-      end_url: .html
-    mdx_steroids.keys:
-      strict: true
-    ```
+1. Save the options as `config.yml`:
 
-3. Run:
+   ```yaml
+   mdx_steroids.wikilink:
+     base_url: /wiki/
+     end_url: .html
+   mdx_steroids.keys:
+     strict: true
+   ```
 
-    ```bash
-    python -m markdown -x mdx_steroids.wikilink -x mdx_steroids.keys -c config.yml input.md -f output.html
-    ```
+1. Run:
+
+   ```bash
+   python -m markdown -x mdx_steroids.wikilink -x mdx_steroids.keys -c config.yml input.md -f output.html
+   ```
 
 `output.html` contains:
 
@@ -94,27 +95,28 @@ Every extension named in `config.yml` must also be loaded with `-x`.
 ## From MkDocs
 
 1. Install the package into the environment that runs MkDocs.
-2. Add the extensions to `markdown_extensions` in `mkdocs.yml`:
 
-    ```yaml
-    markdown_extensions:
-      - mdx_steroids.wikilink:
-          base_url: /
-          end_url: /
-      - mdx_steroids.keys
-    ```
+1. Add the extensions to `markdown_extensions` in `mkdocs.yml`:
 
-3. Run `mkdocs build`.
+   ```yaml
+   markdown_extensions:
+     - mdx_steroids.wikilink:
+         base_url: /
+         end_url: /
+     - mdx_steroids.keys
+   ```
+
+1. Run `mkdocs build`.
 
 MkDocs passes each page through the extensions. In the built page, the text
 reads "See Getting Started and press Ctrl+S to save", with a link and styled
 keys.
 
 !!! note
-    MkDocs reports a link that starts with `/` as an absolute link and leaves it
-    unchanged. `wikilink` keeps the capital letters of the page name, so
-    `[[Getting Started]]` links to `/Getting-Started/`. Make sure the target
-    page has that URL; see [wikilink](../extensions/wikilink.md).
+MkDocs reports a link that starts with `/` as an absolute link and leaves it
+unchanged. `wikilink` keeps the capital letters of the page name, so
+`[[Getting Started]]` links to `/Getting-Started/`. Make sure the target
+page has that URL; see [wikilink](../extensions/wikilink.md).
 
 ## Next steps
 

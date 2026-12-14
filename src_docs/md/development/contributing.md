@@ -4,17 +4,17 @@
 
 1. Clone the repository. The default branch is `master`.
 
-    ```bash
-    git clone https://github.com/vexyart/vexy-python-markdown-steroids.git
-    cd vexy-python-markdown-steroids
-    ```
+   ```bash
+   git clone https://github.com/vexyart/vexy-python-markdown-steroids.git
+   cd vexy-python-markdown-steroids
+   ```
 
-2. Create the environment with the package and its development tools
+1. Create the environment with the package and its development tools
    (`pytest`, `pytest-cov`, `ruff`):
 
-    ```bash
-    uv sync --extra dev
-    ```
+   ```bash
+   uv sync --extra dev
+   ```
 
 ## Run the tests
 
@@ -36,16 +36,16 @@ uv run python -m pytest --cov=mdx_steroids --cov-report=term-missing
 ## Add or change an extension
 
 1. Put the extension in its own module, `mdx_steroids/<name>.py`.
-2. Define options in the extension class as
+1. Define options in the extension class as
    `self.config = {"option": [default, "description"]}` and call
    `super().__init__(*args, **kwargs)` afterwards.
-3. Register processors in `extendMarkdown(self, md)` with an explicit priority.
+1. Register processors in `extendMarkdown(self, md)` with an explicit priority.
    Check the [priority table](architecture.md#where-each-extension-runs) so the
    new processor runs at the right moment relative to the others.
-4. Add a module-level `makeExtension(*args, **kwargs)` that returns the
+1. Add a module-level `makeExtension(*args, **kwargs)` that returns the
    extension.
-5. Add `tests/test_<name>.py` with input Markdown and the expected HTML.
-6. Add a page in `src_docs/md/extensions/` and list it in the `nav` of
+1. Add `tests/test_<name>.py` with input Markdown and the expected HTML.
+1. Add a page in `src_docs/md/extensions/` and list it in the `nav` of
    `src_docs/mkdocs.yml`.
 
 New source files start with a `this_file:` comment that gives their path.
@@ -78,8 +78,8 @@ The version comes from the latest `vX.Y.Z` git tag through `hatch-vcs`.
 `./publish.sh` makes a release:
 
 1. `uvx gitnextver` commits pending changes, tags the next `vX.Y.Z` and pushes.
-2. `./build.sh package` builds the wheel and source distribution.
-3. `uv publish dist/*` uploads them to PyPI. It needs `UV_PUBLISH_TOKEN` or
+1. `./build.sh package` builds the wheel and source distribution.
+1. `uv publish dist/*` uploads them to PyPI. It needs `UV_PUBLISH_TOKEN` or
    another `uv publish` credential.
 
 The repository has no CI workflow that uploads to PyPI.

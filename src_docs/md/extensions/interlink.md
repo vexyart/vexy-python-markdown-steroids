@@ -33,9 +33,9 @@ are skipped.
 For each link:
 
 1. If the target contains `://` or `.`, the link is left as it is.
-2. The target is split at `#`. If the part before `#` is empty (a link to an
+1. The target is split at `#`. If the part before `#` is empty (a link to an
    anchor on the same page, such as `#intro`), the link is left as it is.
-3. Otherwise the new target is `base_url` + page + `end_url`, followed by `#`
+1. Otherwise the new target is `base_url` + page + `end_url`, followed by `#`
    and the anchor if there was one.
 
 The rewritten link is ordinary Markdown, so Python-Markdown then turns it into
@@ -47,10 +47,10 @@ space and are not matched.
 
 ## Options
 
-| Option | Type | Default | Meaning |
-|---|---|---|---|
-| `base_url` | str | `""` | Text put before the page name. |
-| `end_url` | str | `""` | Text put after the page name, before any `#anchor`. |
+| Option     | Type | Default | Meaning                                             |
+| ---------- | ---- | ------- | --------------------------------------------------- |
+| `base_url` | str  | `""`    | Text put before the page name.                      |
+| `end_url`  | str  | `""`    | Text put after the page name, before any `#anchor`. |
 
 With both options empty, the extension changes nothing.
 
@@ -80,9 +80,9 @@ markdown_extensions:
 
 ## interlink or wikilink
 
-| | `interlink` | `wikilink` |
-|---|---|---|
-| Syntax | `[text](page)` | `[[Page Name]]` |
-| Link text | Your own | The page name |
-| Changes the page name | No | Yes: turns spaces into `space_sep` and percent-encodes |
-| Defaults | No prefix or suffix | `/` prefix and suffix |
+|                       | `interlink`         | `wikilink`                                             |
+| --------------------- | ------------------- | ------------------------------------------------------ |
+| Syntax                | `[text](page)`      | `[[Page Name]]`                                        |
+| Link text             | Your own            | The page name                                          |
+| Changes the page name | No                  | Yes: turns spaces into `space_sep` and percent-encodes |
+| Defaults              | No prefix or suffix | `/` prefix and suffix                                  |

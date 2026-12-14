@@ -38,10 +38,10 @@ and are not changed.
 
 ## Options
 
-| Option | Type | Default | Meaning |
-|---|---|---|---|
-| `find` | str | `""` | The text to look for in each image `src`. |
-| `replace` | str | `""` | The replacement text, or a prefix when `find` is empty. |
+| Option    | Type | Default | Meaning                                                 |
+| --------- | ---- | ------- | ------------------------------------------------------- |
+| `find`    | str  | `""`    | The text to look for in each image `src`.               |
+| `replace` | str  | `""`    | The replacement text, or a prefix when `find` is empty. |
 
 ## Configuration examples
 
@@ -69,10 +69,10 @@ html = markdown.markdown(
 
 ## replimgsrc or absimgsrc
 
-| | `replimgsrc` | `absimgsrc` |
-|---|---|---|
-| Changes | Every image | Only relative images |
-| Method | Text replacement, or a prefix | URL join with `urljoin()` |
+|             | `replimgsrc`                                   | `absimgsrc`                       |
+| ----------- | ---------------------------------------------- | --------------------------------- |
+| Changes     | Every image                                    | Only relative images              |
+| Method      | Text replacement, or a prefix                  | URL join with `urljoin()`         |
 | Typical use | Move images from one known location to another | Serve all local images from a CDN |
 
 Both run as tree processors with priority 0, so the one you load first runs

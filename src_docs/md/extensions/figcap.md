@@ -31,10 +31,10 @@ becomes:
 - The image without a title is left as it is.
 
 !!! note
-    The figure stays inside the paragraph that Python-Markdown creates for the
-    image, so the output has `<figure>` inside `<p>`. Browsers display this, but
-    it is not valid HTML. Use the definition-list form below if you need a
-    figure outside a paragraph.
+The figure stays inside the paragraph that Python-Markdown creates for the
+image, so the output has `<figure>` inside `<p>`. Browsers display this, but
+it is not valid HTML. Use the definition-list form below if you need a
+figure outside a paragraph.
 
 ### How it works
 

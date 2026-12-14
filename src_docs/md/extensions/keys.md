@@ -29,13 +29,13 @@ becomes:
 
 ## Syntax
 
-| Markdown | Meaning |
-|---|---|
-| `++enter++` | One key |
-| `++ctrl+alt+del++` | A combination; keys are joined with `+` |
-| `++"Hello world"++` or `++'Hello'++` | Text to type, shown as written |
-| `++ctrl+"c"++` | Keys and quoted text can be mixed |
-| `\++ctrl++` | A backslash before `++` keeps the text literal: `++ctrl++` |
+| Markdown                             | Meaning                                                    |
+| ------------------------------------ | ---------------------------------------------------------- |
+| `++enter++`                          | One key                                                    |
+| `++ctrl+alt+del++`                   | A combination; keys are joined with `+`                    |
+| `++"Hello world"++` or `++'Hello'++` | Text to type, shown as written                             |
+| `++ctrl+"c"++`                       | Keys and quoted text can be mixed                          |
+| `\++ctrl++`                          | A backslash before `++` keeps the text literal: `++ctrl++` |
 
 Key names may contain letters, digits, `_` and `-`. Inside quotes, a backslash
 escapes the next character.
@@ -47,8 +47,8 @@ For each unquoted key name, the extension:
 1. Converts the name to lower case. With `camel_case: true`, it instead inserts
    a hyphen before each capital letter that follows another character and then
    lowers it, so `PageUp` becomes `page-up` and `pageUp` becomes `page-up`.
-2. Replaces an alias with its key name, for example `ctrl` with `control`.
-3. Looks the key name up in the key list, merged with your `key_map`.
+1. Replaces an alias with its key name, for example `ctrl` with `control`.
+1. Looks the key name up in the key list, merged with your `key_map`.
 
 If any key of a group is not found, the whole group is left as plain text. For
 example, `++ctrl+foo++` stays `++ctrl+foo++` in the output, and without
@@ -56,13 +56,13 @@ example, `++ctrl+foo++` stays `++ctrl+foo++` in the output, and without
 
 ## Options
 
-| Option | Type | Default | Meaning |
-|---|---|---|---|
-| `separator` | str | `"+"` | Text placed between keys, inside `<span>`. An empty string leaves the separator out. |
-| `strict` | bool | `false` | `false`: wrap the group in `<span>`. `true`: wrap it in `<kbd>`, which follows the HTML5 rule for nested keyboard input. |
-| `class` | str | `"keys"` | Class(es) of the outer element, separated by spaces. |
-| `camel_case` | bool | `false` | Read `PageUp` as `page-up`. |
-| `key_map` | dict | `{}` | Extra keys, or new displayed text for existing keys: `{"name": "Displayed text"}`. |
+| Option       | Type | Default  | Meaning                                                                                                                  |
+| ------------ | ---- | -------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `separator`  | str  | `"+"`    | Text placed between keys, inside `<span>`. An empty string leaves the separator out.                                     |
+| `strict`     | bool | `false`  | `false`: wrap the group in `<span>`. `true`: wrap it in `<kbd>`, which follows the HTML5 rule for nested keyboard input. |
+| `class`      | str  | `"keys"` | Class(es) of the outer element, separated by spaces.                                                                     |
+| `camel_case` | bool | `false`  | Read `PageUp` as `page-up`.                                                                                              |
+| `key_map`    | dict | `{}`     | Extra keys, or new displayed text for existing keys: `{"name": "Displayed text"}`.                                       |
 
 ### `strict` and `separator`
 

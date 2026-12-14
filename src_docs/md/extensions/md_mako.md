@@ -52,16 +52,16 @@ HTML:
 
 ## Mako syntax in Markdown
 
-| Syntax | Meaning |
-|---|---|
-| `${expression}` | Insert the value of a Python expression |
-| `% for …:` … `% endfor` | Loop; the `%` must be the first character on the line |
-| `% if …:` … `% else:` … `% endif` | Condition |
-| `<%include file="name.md"/>` | Insert another file, also rendered by Mako |
-| `<%! … %>` | Module-level Python code, for example imports and functions |
-| `<% … %>` | Python code that runs while the page is rendered |
-| `%%` at the start of a line | A literal `%` |
-| `${"$"}{…}` | A literal `${…}` |
+| Syntax                            | Meaning                                                     |
+| --------------------------------- | ----------------------------------------------------------- |
+| `${expression}`                   | Insert the value of a Python expression                     |
+| `% for …:` … `% endfor`           | Loop; the `%` must be the first character on the line       |
+| `% if …:` … `% else:` … `% endif` | Condition                                                   |
+| `<%include file="name.md"/>`      | Insert another file, also rendered by Mako                  |
+| `<%! … %>`                        | Module-level Python code, for example imports and functions |
+| `<% … %>`                         | Python code that runs while the page is rendered            |
+| `%%` at the start of a line       | A literal `%`                                               |
+| `${"$"}{…}`                       | A literal `${…}`                                            |
 
 A `%` or `$` in the middle of a line, as in `50% of users` or `$5`, is kept as
 it is.
@@ -74,16 +74,16 @@ for the full syntax.
 1. If `python_block` names a file that exists, its content is put at the start
    of the source inside `<%! … %>`, so its functions and imports are available
    in the page.
-2. If `include_auto` is set, `<%include file="…"/>` for that file is put at the
+1. If `include_auto` is set, `<%include file="…"/>` for that file is put at the
    very start.
-3. Lines that start with `#`, `{%` or `%}` are protected so that Mako leaves
+1. Lines that start with `#`, `{%` or `%}` are protected so that Mako leaves
    them alone. This keeps Markdown headings, which Mako would read as comments
    (`##`), and template tags meant for other tools.
-4. The variables are collected: first everything from `meta`, then everything
+1. The variables are collected: first everything from `meta`, then everything
    from `md.Meta`, if another extension such as `meta_yaml` has filled it.
    Front-matter keys are lower-cased, and list values are joined into one
    string. Front matter wins over `meta`.
-5. Mako renders the source with `strict_undefined=True`. The result replaces
+1. Mako renders the source with `strict_undefined=True`. The result replaces
    the source, and Python-Markdown continues with it.
 
 The same heading protection applies to files loaded with `<%include>`.
@@ -97,20 +97,20 @@ the `---` lines as rules and the `key: value` line as text.
 
 ## Options
 
-| Option | Type | Default | Meaning |
-|---|---|---|---|
-| `meta` | dict | `{}` | Variables available in every page. Front matter overrides them. |
-| `include_base` | str or list | `"."` | Folder, or list of folders, where `<%include file="…"/>` looks for files. Relative folders are resolved against the current working directory. |
-| `include_encoding` | str | `"utf-8"` | Encoding of the page source passed to Mako. |
-| `include_auto` | str | `""` | A file included at the start of every page. An absolute path is split into folder and file name, and the folder is searched first. |
-| `python_block` | str | `""` | A Python file whose content is added at the start of every page as a `<%! … %>` block. |
+| Option             | Type        | Default   | Meaning                                                                                                                                        |
+| ------------------ | ----------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `meta`             | dict        | `{}`      | Variables available in every page. Front matter overrides them.                                                                                |
+| `include_base`     | str or list | `"."`     | Folder, or list of folders, where `<%include file="…"/>` looks for files. Relative folders are resolved against the current working directory. |
+| `include_encoding` | str         | `"utf-8"` | Encoding of the page source passed to Mako.                                                                                                    |
+| `include_auto`     | str         | `""`      | A file included at the start of every page. An absolute path is split into folder and file name, and the folder is searched first.             |
+| `python_block`     | str         | `""`      | A Python file whose content is added at the start of every page as a `<%! … %>` block.                                                         |
 
 ### `python_block` lookup
 
 The extension looks for the `python_block` file in two places:
 
 1. The path as given, relative to the current working directory.
-2. `include_base[0]` joined with the path.
+1. `include_base[0]` joined with the path.
 
 The second rule only works when `include_base` is a list. If `include_base` is a
 string, `include_base[0]` is its first character, so a string such as

@@ -6,20 +6,20 @@
 
 Installing the package also installs everything the extensions import:
 
-| Package | Minimum version | Used by |
-|---|---|---|
-| `markdown` | 3.5 | All extensions |
-| `pymdown-extensions` | 10.2 | `keys` (escape handling), `wikilink` (slugs) |
-| `mako` | 1.3 | `md_mako` |
-| `PyYAML` | 6.0 | `meta_yaml` |
-| `lxml` | 5.0 | `kill_tags`, `translate_no` |
-| `cssselect` | 1.2 | `kill_tags`, `translate_no` (CSS selectors) |
-| `beautifulsoup4` | 4.12 | `kill_tags`, `translate_no` (`normalize` option) |
-| `html5lib` | 1.1 | `kill_tags`, `translate_no` (`normalize` option) |
-| `filetype` | 1.2 | `img_smart` |
-| `imageio` | 2.0 | `img_smart` |
-| `requests` | 2.0 | `img_smart` (remote images) |
-| `json-flatten` | 0.3 | Listed as a dependency; not imported by any extension |
+| Package              | Minimum version | Used by                                               |
+| -------------------- | --------------- | ----------------------------------------------------- |
+| `markdown`           | 3.5             | All extensions                                        |
+| `pymdown-extensions` | 10.2            | `keys` (escape handling), `wikilink` (slugs)          |
+| `mako`               | 1.3             | `md_mako`                                             |
+| `PyYAML`             | 6.0             | `meta_yaml`                                           |
+| `lxml`               | 5.0             | `kill_tags`, `translate_no`                           |
+| `cssselect`          | 1.2             | `kill_tags`, `translate_no` (CSS selectors)           |
+| `beautifulsoup4`     | 4.12            | `kill_tags`, `translate_no` (`normalize` option)      |
+| `html5lib`           | 1.1             | `kill_tags`, `translate_no` (`normalize` option)      |
+| `filetype`           | 1.2             | `img_smart`                                           |
+| `imageio`            | 2.0             | `img_smart`                                           |
+| `requests`           | 2.0             | `img_smart` (remote images)                           |
+| `json-flatten`       | 0.3             | Listed as a dependency; not imported by any extension |
 
 ## Install from PyPI
 
@@ -44,16 +44,16 @@ uvx --with vexy-python-markdown-steroids mkdocs build
 
 1. Clone the repository:
 
-    ```bash
-    git clone https://github.com/vexyart/vexy-python-markdown-steroids.git
-    cd vexy-python-markdown-steroids
-    ```
+   ```bash
+   git clone https://github.com/vexyart/vexy-python-markdown-steroids.git
+   cd vexy-python-markdown-steroids
+   ```
 
-2. Install it with the development tools:
+1. Install it with the development tools:
 
-    ```bash
-    uv sync --extra dev
-    ```
+   ```bash
+   uv sync --extra dev
+   ```
 
 The version comes from the latest `vX.Y.Z` git tag through `hatch-vcs`.
 
@@ -78,7 +78,7 @@ The command prints:
 ```
 
 !!! note "Video sizes in `img_smart`"
-    `img_smart` reads video dimensions with the `pyav` plugin of `imageio`.
-    That plugin needs the `av` package, which is not installed automatically.
-    Without it, videos get no width. Install it with `pip install av` if you
-    need video sizes.
+`img_smart` reads video dimensions with the `pyav` plugin of `imageio`.
+That plugin needs the `av` package, which is not installed automatically.
+Without it, videos get no width. Install it with `pip install av` if you
+need video sizes.

@@ -33,10 +33,10 @@ After Python-Markdown has built the document tree, the extension visits every
    alone, if it starts with `http` or `//`, or with one of these schemes:
    `ftp://`, `ftps://`, `mailto:`, `news:`, `telnet://`, `file://`, `data:`,
    `tel:`, `ssh://`, `sftp://`.
-2. If `base_url` is empty, it leaves the `src` alone.
-3. If `base_url` does not end with `/` and the path does not start with `/`, it
+1. If `base_url` is empty, it leaves the `src` alone.
+1. If `base_url` does not end with `/` and the path does not start with `/`, it
    adds a `/` to `base_url`.
-4. It joins the two with Python's `urllib.parse.urljoin()` and writes the
+1. It joins the two with Python's `urllib.parse.urljoin()` and writes the
    result back to `src`.
 
 Because of step 4, a path that starts with `/` replaces the whole path of
@@ -49,9 +49,9 @@ its `src`, because raw HTML is not part of the document tree.
 
 ## Options
 
-| Option | Type | Default | Meaning |
-|---|---|---|---|
-| `base_url` | str | `""` | The URL to put in front of relative image paths. Empty means "change nothing". |
+| Option     | Type | Default | Meaning                                                                        |
+| ---------- | ---- | ------- | ------------------------------------------------------------------------------ |
+| `base_url` | str  | `""`    | The URL to put in front of relative image paths. Empty means "change nothing". |
 
 ## Configuration examples
 
@@ -77,5 +77,5 @@ markdown_extensions:
 ```
 
 !!! warning
-    In MkDocs, absolute image URLs are not checked or copied by MkDocs. Make sure
-    the images exist at the new location.
+In MkDocs, absolute image URLs are not checked or copied by MkDocs. Make sure
+the images exist at the new location.

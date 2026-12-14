@@ -35,32 +35,32 @@ Python-Markdown parses it.
 
 1. On every line it finds `[[…]]` where the text inside contains no brackets
    and no line break.
-2. It builds a slug from the text with the `slugify` function of
+1. It builds a slug from the text with the `slugify` function of
    `pymdownx.slugs`, with case kept as it is (`case="none"`) and percent
    encoding on. Spaces become `space_sep`; punctuation such as `&`, `:` and `!`
    is dropped; letters outside ASCII are percent-encoded.
-3. It replaces `[[Text]]` with the Markdown link
+1. It replaces `[[Text]]` with the Markdown link
    `[Text](base_url + slug + end_url)`.
 
 Python-Markdown then turns that link into an `<a>` element.
 
 Some results of step 2, with the default options:
 
-| Markdown | `href` |
-|---|---|
-| `[[a]]` | `/a/` |
-| `[[b c]]` | `/b-c/` |
-| `[[C++ & Python: tips!]]` | `/C--Python-tips/` |
-| `[[Ünïcode Page]]` | `/%C3%9Cn%C3%AFcode-Page/` |
+| Markdown                  | `href`                     |
+| ------------------------- | -------------------------- |
+| `[[a]]`                   | `/a/`                      |
+| `[[b c]]`                 | `/b-c/`                    |
+| `[[C++ & Python: tips!]]` | `/C--Python-tips/`         |
+| `[[Ünïcode Page]]`        | `/%C3%9Cn%C3%AFcode-Page/` |
 
 ## Options
 
-| Option | Type | Default | Meaning |
-|---|---|---|---|
-| `base_url` | str | `"/"` | Text put before the slug. |
-| `end_url` | str | `"/"` | Text put after the slug. |
-| `space_sep` | str | `"-"` | Text that replaces spaces in the slug. |
-| `html_class` | str | `"wikilink"` | Accepted but not used. The links have no class, because Python-Markdown builds them from ordinary Markdown links. |
+| Option       | Type | Default      | Meaning                                                                                                           |
+| ------------ | ---- | ------------ | ----------------------------------------------------------------------------------------------------------------- |
+| `base_url`   | str  | `"/"`        | Text put before the slug.                                                                                         |
+| `end_url`    | str  | `"/"`        | Text put after the slug.                                                                                          |
+| `space_sep`  | str  | `"-"`        | Text that replaces spaces in the slug.                                                                            |
+| `html_class` | str  | `"wikilink"` | Accepted but not used. The links have no class, because Python-Markdown builds them from ordinary Markdown links. |
 
 ## Limits
 

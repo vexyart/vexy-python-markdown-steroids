@@ -3,6 +3,7 @@
 # mdx-steroids TODO List
 
 ## Documentation Infrastructure
+
 - [x] Create comprehensive MkDocs configuration with Material theme
 - [x] Set up navigation structure for all documentation sections
 - [x] Configure mkdocstrings plugin for API documentation
@@ -37,6 +38,7 @@
 - [ ] Create documentation build scripts
 
 ## Code Quality Improvements
+
 - [ ] Add comprehensive type hints to all modules
 - [ ] Implement consistent error handling
 - [ ] Create base classes for common patterns
@@ -58,6 +60,7 @@
 - [ ] Add wikilink alias support
 
 ## Testing Infrastructure
+
 - [ ] Create test fixtures for common data
 - [ ] Add parameterized tests for all extensions
 - [ ] Write integration tests for extension combinations
@@ -70,6 +73,7 @@
 - [ ] Set up pytest plugins for reporting
 
 ## Build and Distribution
+
 - [ ] Update setup.py to modern standards
 - [ ] Create pyproject.toml
 - [ ] Implement proper version management
@@ -82,6 +86,7 @@
 - [ ] Create Docker images
 
 ## Performance Optimization
+
 - [ ] Profile all extensions for bottlenecks
 - [ ] Create benchmark suite
 - [ ] Optimize regex patterns
@@ -90,6 +95,7 @@
 - [ ] Reduce memory footprint
 
 ## Feature Enhancements
+
 - [ ] Create extension priority system
 - [ ] Add extension dependency management
 - [ ] Implement extension presets
@@ -100,6 +106,7 @@
 - [ ] Implement verbose debugging mode
 
 ## User Experience
+
 - [ ] Improve error messages
 - [ ] Add error recovery
 - [ ] Create configuration wizard
@@ -108,6 +115,7 @@
 - [ ] Build searchable FAQ
 
 ## Community and Maintenance
+
 - [ ] Create issue templates
 - [ ] Set up PR templates
 - [ ] Establish release schedule

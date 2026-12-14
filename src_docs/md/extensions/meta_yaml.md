@@ -57,13 +57,13 @@ The extension is a preprocessor with priority 29, so it runs before most other
 preprocessors, including [`md_mako`](md_mako.md) (28).
 
 1. It sets `md.Meta` to an empty dict.
-2. If the first line is `---` and the second line looks like `key:`, it
+1. If the first line is `---` and the second line looks like `key:`, it
    collects lines up to the closing `---` or `...` and removes them from the
    document.
-3. It parses the collected lines with PyYAML's `BaseLoader` (the C version,
+1. It parses the collected lines with PyYAML's `BaseLoader` (the C version,
    `CBaseLoader`, when available). `BaseLoader` does not convert types, so
    numbers, booleans and dates stay strings.
-4. It lower-cases the top-level keys, wraps each value that is not a list in a
+1. It lower-cases the top-level keys, wraps each value that is not a list in a
    list, and stores the result in `md.Meta`.
 
 Nested mappings are kept as dicts inside the list:

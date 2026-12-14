@@ -7,10 +7,10 @@ This document provides a comprehensive guide for developers working on mdx-stero
 The mdx-steroids project now includes:
 
 1. **Git-tag-based semantic versioning** - Automatically derives version from git tags
-2. **Comprehensive test suite** - Full coverage of all extensions
-3. **Automated CI/CD** - GitHub Actions for testing, building, and releasing
-4. **Multi-platform support** - Builds for Linux, Windows, and macOS
-5. **Development scripts** - Convenient scripts for common tasks
+1. **Comprehensive test suite** - Full coverage of all extensions
+1. **Automated CI/CD** - GitHub Actions for testing, building, and releasing
+1. **Multi-platform support** - Builds for Linux, Windows, and macOS
+1. **Development scripts** - Convenient scripts for common tasks
 
 ## Quick Start
 
@@ -61,12 +61,12 @@ The project uses git-tag-based semantic versioning:
 ### Creating a Release
 
 1. Ensure all changes are committed and pushed
-2. Create and push a git tag:
+1. Create and push a git tag:
    ```bash
    git tag v1.0.0
    git push origin v1.0.0
    ```
-3. The GitHub Actions will automatically:
+1. The GitHub Actions will automatically:
    - Run tests
    - Build packages
    - Create GitHub release
@@ -77,17 +77,20 @@ The project uses git-tag-based semantic versioning:
 ### GitHub Actions
 
 - **CI** (`.github/workflows/ci.yml`): Runs on push/PR to main branches
+
   - Tests across Python 3.8-3.12 on Linux, Windows, macOS
   - Code formatting and linting checks
   - Build verification
-  
+
 - **Release** (`.github/workflows/release.yml`): Runs on git tags
+
   - Full test suite
   - Package building
   - GitHub release creation
   - PyPI publication
-  
-- **Multi-platform Build** (`.github/workflows/multiplatform-build.yml`): 
+
+- **Multi-platform Build** (`.github/workflows/multiplatform-build.yml`):
+
   - Creates platform-specific artifacts
   - Uploads to GitHub releases
 
@@ -125,9 +128,9 @@ mdx-steroids/
 ### Test Categories
 
 1. **Unit Tests**: Test individual extensions
-2. **Integration Tests**: Test extension combinations
-3. **Version Tests**: Test version detection system
-4. **Build Tests**: Test package building
+1. **Integration Tests**: Test extension combinations
+1. **Version Tests**: Test version detection system
+1. **Build Tests**: Test package building
 
 ### Running Tests
 
@@ -168,9 +171,9 @@ pre-commit install
 ### Adding New Extensions
 
 1. Create the extension module in `mdx_steroids/`
-2. Add to `__init__.py` `__all__` list
-3. Create comprehensive tests in `tests/`
-4. Update documentation
+1. Add to `__init__.py` `__all__` list
+1. Create comprehensive tests in `tests/`
+1. Update documentation
 
 ### Extension Structure
 
@@ -199,9 +202,9 @@ def makeExtension(**kwargs):
 ### Common Issues
 
 1. **Import errors**: Make sure package is installed in development mode with `pip install -e .`
-2. **Version detection fails**: Ensure you're in a git repository with proper tags
-3. **Build fails**: Check that all dependencies are installed
-4. **Tests fail**: Ensure development dependencies are installed
+1. **Version detection fails**: Ensure you're in a git repository with proper tags
+1. **Build fails**: Check that all dependencies are installed
+1. **Tests fail**: Ensure development dependencies are installed
 
 ### Debug Mode
 
@@ -218,12 +221,12 @@ print(__version__)
 ## Contributing
 
 1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Add tests for new functionality
-5. Ensure all tests pass
-6. Format code with `./scripts/format.sh`
-7. Submit a pull request
+1. Create a feature branch
+1. Make your changes
+1. Add tests for new functionality
+1. Ensure all tests pass
+1. Format code with `./scripts/format.sh`
+1. Submit a pull request
 
 ## Release Process
 
@@ -251,8 +254,9 @@ git push origin v1.0.0
 ```
 
 The automated process will:
+
 1. Run full test suite
-2. Build source distribution and wheel
-3. Create GitHub release with artifacts
-4. Publish to PyPI
-5. Update documentation
+1. Build source distribution and wheel
+1. Create GitHub release with artifacts
+1. Publish to PyPI
+1. Update documentation

@@ -50,6 +50,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 #### Build & Packaging
+
 - Modernized build: switched from `setuptools` to `hatchling` + `hatch-vcs`.
 - Renamed PyPI distribution from `mdx-steroids` to `vexy-python-markdown-steroids` (import package stays `mdx_steroids`).
 - Removed hand-rolled `mdx_steroids/_version.py`; version is now derived from git tags via `hatch-vcs` (generated `mdx_steroids/__version__.py`, gitignored).
@@ -60,6 +61,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 #### Documentation Infrastructure
+
 - Comprehensive MkDocs-based documentation system
   - Material theme with custom CSS styling
   - Complete navigation structure for all sections
@@ -75,12 +77,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Prepared documentation deployment infrastructure (GitHub Actions workflow template available)
 
 #### Testing
+
 - New comprehensive test suites:
   - test_keys.py - Tests for keyboard shortcut formatting
   - test_md_mako.py - Tests for Mako templating extension
   - test_img_smart.py - Tests for smart image processing
 
 #### Code Quality
+
 - Comprehensive docstrings added to:
   - absimgsrc.py - Google-style docstrings with examples
   - comments.py - Complete module documentation
@@ -89,6 +93,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - absimgsrc.py - Type hints for better IDE support
 
 #### Build System
+
 - Git-tag-based semantic versioning system
 - Comprehensive test suite covering all extensions
 - Automated CI/CD pipeline with GitHub Actions
@@ -98,6 +103,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Automated PyPI publishing on git tags
 
 ### Changed
+
 - comments.py completely rewritten with:
   - Better code organization and structure
   - Comprehensive docstrings
@@ -108,6 +114,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Enhanced build system with proper dependency management
 
 ### Fixed
+
 - Missing `known_schemes` definition in absimgsrc.py
 - Duplicate import statement in absimgsrc.py
 - Version detection now works correctly in all environments
@@ -116,6 +123,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.7.0] - Previous Release
 
 ### Added
+
 - Original mdx-steroids functionality
 - Collection of Python Markdown extensions
 - Basic build system with setup.py
@@ -126,13 +134,11 @@ Modernized kill_tags/replimgsrc registration and interlink configuration passing
 
 Evidence: `/Users/adam/Developer/vcs3/.mkdocs-build-audit/issue-102/README.md`.
 
-
 ## 2026-10-04 — Issue 102 extension migration continuation
 
 Historical documentation now builds. Ported figure-caption, metadata, absolute-image and translate-no registrations; current PyMdown wiki slugs preserve case. Fixed Mako first-line loss, included headings, metadata ordering, metadata isolation and absolute auto-includes. Declared the runtime dependencies previously supplied only by build launchers. Removed unused incompatible icon/span extensions from the historical documentation config.
 
 Verification: 65 migration tests pass; the full suite has 32 failures and 126 passes. Publication and downstream migration remain pending. Evidence is in `/Users/adam/Developer/vcs3/.mkdocs-build-audit/issue-102/`.
-
 
 ### Issue 102 manual-source rendering verification
 

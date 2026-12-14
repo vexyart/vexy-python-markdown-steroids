@@ -65,42 +65,42 @@ markdown_extensions:
 
 ## All options
 
-| Extension | Option | Type | Default |
-|---|---|---|---|
-| `absimgsrc` | `base_url` | str | `""` |
-| `comments` | — | | |
-| `figcap` | — | | |
-| `img_smart` | `find` | str | `""` |
-| | `repl_path` | str | `""` |
-| | `repl_url` | str | `""` |
-| | `alt_figure` | bool | `false` |
-| | `cache` | str | `""` |
-| | `lazy` | bool | `false` |
-| `interlink` | `base_url` | str | `""` |
-| | `end_url` | str | `""` |
-| `keys`, `kbd` | `separator` | str | `"+"` |
-| | `strict` | bool | `false` |
-| | `class` | str | `"keys"` |
-| | `camel_case` | bool | `false` |
-| | `key_map` | dict | `{}` |
-| `kill_tags` | `normalize` | bool | `false` |
-| | `kill` | list of str | `[]` |
-| | `kill_known` | bool | `false` |
-| | `kill_empty` | list of str | `["p", "div", "h1", "h2", "h3", "h4", "h5", "h6", "pre"]` |
-| `md_mako` | `include_base` | str or list | `"."` |
-| | `include_encoding` | str | `"utf-8"` |
-| | `include_auto` | str | `""` |
-| | `python_block` | str | `""` |
-| | `meta` | dict | `{}` |
-| `meta_yaml` | — | | |
-| `replimgsrc` | `find` | str | `""` |
-| | `replace` | str | `""` |
-| `translate_no` | `normalize` | bool | `false` |
-| | `add` | list of str | `["code", "mark", "pre", "kbd"]` |
-| `wikilink` | `base_url` | str | `"/"` |
-| | `end_url` | str | `"/"` |
-| | `space_sep` | str | `"-"` |
-| | `html_class` | str | `"wikilink"` (not used) |
+| Extension      | Option             | Type        | Default                                                   |
+| -------------- | ------------------ | ----------- | --------------------------------------------------------- |
+| `absimgsrc`    | `base_url`         | str         | `""`                                                      |
+| `comments`     | —                  |             |                                                           |
+| `figcap`       | —                  |             |                                                           |
+| `img_smart`    | `find`             | str         | `""`                                                      |
+|                | `repl_path`        | str         | `""`                                                      |
+|                | `repl_url`         | str         | `""`                                                      |
+|                | `alt_figure`       | bool        | `false`                                                   |
+|                | `cache`            | str         | `""`                                                      |
+|                | `lazy`             | bool        | `false`                                                   |
+| `interlink`    | `base_url`         | str         | `""`                                                      |
+|                | `end_url`          | str         | `""`                                                      |
+| `keys`, `kbd`  | `separator`        | str         | `"+"`                                                     |
+|                | `strict`           | bool        | `false`                                                   |
+|                | `class`            | str         | `"keys"`                                                  |
+|                | `camel_case`       | bool        | `false`                                                   |
+|                | `key_map`          | dict        | `{}`                                                      |
+| `kill_tags`    | `normalize`        | bool        | `false`                                                   |
+|                | `kill`             | list of str | `[]`                                                      |
+|                | `kill_known`       | bool        | `false`                                                   |
+|                | `kill_empty`       | list of str | `["p", "div", "h1", "h2", "h3", "h4", "h5", "h6", "pre"]` |
+| `md_mako`      | `include_base`     | str or list | `"."`                                                     |
+|                | `include_encoding` | str         | `"utf-8"`                                                 |
+|                | `include_auto`     | str         | `""`                                                      |
+|                | `python_block`     | str         | `""`                                                      |
+|                | `meta`             | dict        | `{}`                                                      |
+| `meta_yaml`    | —                  |             |                                                           |
+| `replimgsrc`   | `find`             | str         | `""`                                                      |
+|                | `replace`          | str         | `""`                                                      |
+| `translate_no` | `normalize`        | bool        | `false`                                                   |
+|                | `add`              | list of str | `["code", "mark", "pre", "kbd"]`                          |
+| `wikilink`     | `base_url`         | str         | `"/"`                                                     |
+|                | `end_url`          | str         | `"/"`                                                     |
+|                | `space_sep`        | str         | `"-"`                                                     |
+|                | `html_class`       | str         | `"wikilink"` (not used)                                   |
 
 Each extension page explains its options in detail.
 

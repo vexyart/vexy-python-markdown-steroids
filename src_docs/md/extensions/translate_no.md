@@ -29,21 +29,21 @@ The extension is a postprocessor: it runs on the finished HTML string.
 
 1. If `normalize` is true, it reparses the HTML with BeautifulSoup and
    `html5lib`.
-2. It parses the HTML with `lxml.html.fromstring()`.
-3. It converts each entry of `add` to XPath. An entry that starts with `!` is
+1. It parses the HTML with `lxml.html.fromstring()`.
+1. It converts each entry of `add` to XPath. An entry that starts with `!` is
    used as XPath directly; any other entry is a CSS selector and is converted
    with `cssselect`.
-4. For every element that matches, it sets `translate="no"` and adds the class
+1. For every element that matches, it sets `translate="no"` and adds the class
    `notranslate`.
-5. It serialises the tree back to HTML. If `normalize` is true, it runs
+1. It serialises the tree back to HTML. If `normalize` is true, it runs
    BeautifulSoup over the result again.
 
 ## Options
 
-| Option | Type | Default | Meaning |
-|---|---|---|---|
-| `add` | list of str | `["code", "mark", "pre", "kbd"]` | CSS selectors, or XPath expressions prefixed with `!`, of the elements to mark. |
-| `normalize` | bool | `false` | Pass the HTML through BeautifulSoup (`html5lib`) before and after marking. With this option the output is wrapped in `<html><head></head><body>…</body></html>`. |
+| Option      | Type        | Default                          | Meaning                                                                                                                                                          |
+| ----------- | ----------- | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `add`       | list of str | `["code", "mark", "pre", "kbd"]` | CSS selectors, or XPath expressions prefixed with `!`, of the elements to mark.                                                                                  |
+| `normalize` | bool        | `false`                          | Pass the HTML through BeautifulSoup (`html5lib`) before and after marking. With this option the output is wrapped in `<html><head></head><body>…</body></html>`. |
 
 Setting `add` replaces the default list. To keep the defaults and add more,
 list them all:

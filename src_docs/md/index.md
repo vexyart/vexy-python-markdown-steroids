@@ -30,20 +30,20 @@ The extension recognised `ctrl` as an alias of the key `control`, printed it as
 
 ## The extensions
 
-| Extension | What it does | Stage |
-|---|---|---|
-| [`absimgsrc`](extensions/absimgsrc.md) | Prepends a base URL to relative image paths | Tree processor |
-| [`comments`](extensions/comments.md) | Removes `<!--- … -->` comments, keeps `<!-- … -->` | Preprocessor |
-| [`figcap`](extensions/figcap.md) | Turns titled images into `<figure>` with `<figcaption>` | Inline pattern, tree processor |
-| [`img_smart`](extensions/img_smart.md) | Reads image sizes, sets `width` and classes, adds lightbox links | Block processor |
-| [`interlink`](extensions/interlink.md) | Adds a prefix and suffix to short internal link targets | Preprocessor |
-| [`keys`](extensions/keys.md) (alias [`kbd`](extensions/keys.md#the-kbd-alias)) | Renders `++ctrl+s++` as `<kbd>` elements | Inline pattern |
-| [`kill_tags`](extensions/kill_tags.md) | Deletes HTML elements by CSS or XPath selector, and empty elements | Postprocessor |
-| [`md_mako`](extensions/md_mako.md) | Runs the Markdown through the Mako template engine | Preprocessor |
-| [`meta_yaml`](extensions/meta_yaml.md) | Reads a YAML front-matter block into `md.Meta` | Preprocessor |
-| [`replimgsrc`](extensions/replimgsrc.md) | Find-and-replace in image `src` attributes | Tree processor |
-| [`translate_no`](extensions/translate_no.md) | Adds `translate="no"` to code, keys and other elements | Postprocessor |
-| [`wikilink`](extensions/wikilink.md) | Turns `[[Page Name]]` into a Markdown link | Preprocessor |
+| Extension                                                                      | What it does                                                       | Stage                          |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------ |
+| [`absimgsrc`](extensions/absimgsrc.md)                                         | Prepends a base URL to relative image paths                        | Tree processor                 |
+| [`comments`](extensions/comments.md)                                           | Removes `<!--- … -->` comments, keeps `<!-- … -->`                 | Preprocessor                   |
+| [`figcap`](extensions/figcap.md)                                               | Turns titled images into `<figure>` with `<figcaption>`            | Inline pattern, tree processor |
+| [`img_smart`](extensions/img_smart.md)                                         | Reads image sizes, sets `width` and classes, adds lightbox links   | Block processor                |
+| [`interlink`](extensions/interlink.md)                                         | Adds a prefix and suffix to short internal link targets            | Preprocessor                   |
+| [`keys`](extensions/keys.md) (alias [`kbd`](extensions/keys.md#the-kbd-alias)) | Renders `++ctrl+s++` as `<kbd>` elements                           | Inline pattern                 |
+| [`kill_tags`](extensions/kill_tags.md)                                         | Deletes HTML elements by CSS or XPath selector, and empty elements | Postprocessor                  |
+| [`md_mako`](extensions/md_mako.md)                                             | Runs the Markdown through the Mako template engine                 | Preprocessor                   |
+| [`meta_yaml`](extensions/meta_yaml.md)                                         | Reads a YAML front-matter block into `md.Meta`                     | Preprocessor                   |
+| [`replimgsrc`](extensions/replimgsrc.md)                                       | Find-and-replace in image `src` attributes                         | Tree processor                 |
+| [`translate_no`](extensions/translate_no.md)                                   | Adds `translate="no"` to code, keys and other elements             | Postprocessor                  |
+| [`wikilink`](extensions/wikilink.md)                                           | Turns `[[Page Name]]` into a Markdown link                         | Preprocessor                   |
 
 The "Stage" column says where in the Python-Markdown pipeline the extension
 works. [Architecture](development/architecture.md) explains the stages and the

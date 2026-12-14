@@ -39,11 +39,11 @@ to standard output, and it writes this to `cache.json`:
 What happened:
 
 1. The extension read the file and found a width of 1200 pixels.
-2. It divided the width by the default scale of 2 and set `width="600"`.
-3. 600 is more than 500, so it added the class `iml` and wrapped the image in a
+1. It divided the width by the default scale of 2 and set `width="600"`.
+1. 600 is more than 500, so it added the class `iml` and wrapped the image in a
    lightbox link.
-4. `lazy: true` added `loading="lazy"`.
-5. `alt_figure: true` wrapped everything in a `<figure>` with the alt text as
+1. `lazy: true` added `loading="lazy"`.
+1. `alt_figure: true` wrapped everything in a `<figure>` with the alt text as
    caption.
 
 ## Which images it handles
@@ -69,7 +69,7 @@ The extension looks up the size in this order:
 
 1. In the cache, if `cache` names a JSON file and the file has an entry for the
    image path.
-2. From the file itself. A path that starts with `http` is downloaded with
+1. From the file itself. A path that starts with `http` is downloaded with
    `requests`. Any other path is opened as a local file, relative to the
    current working directory. If the file does not exist, the size is unknown.
 
@@ -92,12 +92,12 @@ The displayed width is the image width divided by a scale. The default scale is
 `2`, which suits images saved at double resolution. The scale changes when the
 attribute list contains:
 
-| Attribute | Effect |
-|---|---|
-| `width=N` | The width becomes `N` and the scale becomes `1` |
-| `height=N` | The height becomes `N` |
-| `.lores` (class) | The scale becomes `1` |
-| `data-scale=N%` | The scale becomes `100 / N`; `data-scale=25%` gives `4`, so a 1200-pixel image gets `width="300"` |
+| Attribute        | Effect                                                                                            |
+| ---------------- | ------------------------------------------------------------------------------------------------- |
+| `width=N`        | The width becomes `N` and the scale becomes `1`                                                   |
+| `height=N`       | The height becomes `N`                                                                            |
+| `.lores` (class) | The scale becomes `1`                                                                             |
+| `data-scale=N%`  | The scale becomes `100 / N`; `data-scale=25%` gives `4`, so a 1200-pixel image gets `width="300"` |
 
 `data-scale` is not copied to the HTML. All other attributes and classes in the
 list are copied to the `<img>`; a `width` you set is then replaced by the
@@ -108,13 +108,13 @@ computed width.
 Every image gets the class `image`. The extension then compares the displayed
 width (`width / scale`):
 
-| Displayed width | `width` attribute | Extra class | Lightbox link |
-|---|---|---|---|
-| More than 1280 | displayed width | `imxl` | yes |
-| 501 to 1280 | displayed width | `iml` | yes |
-| 33 to 500 | displayed width | `imm` | no |
-| 1 to 32 (image width not 0) | image width | `ims` | no |
-| Size unknown | none | none | no |
+| Displayed width             | `width` attribute | Extra class | Lightbox link |
+| --------------------------- | ----------------- | ----------- | ------------- |
+| More than 1280              | displayed width   | `imxl`      | yes           |
+| 501 to 1280                 | displayed width   | `iml`       | yes           |
+| 33 to 500                   | displayed width   | `imm`       | no            |
+| 1 to 32 (image width not 0) | image width       | `ims`       | no            |
+| Size unknown                | none              | none        | no            |
 
 The lightbox link is `<a class="fancybox" data-fancybox="help" href="…">` with a
 `data-caption` taken from the image title, or from the alt text if there is no
@@ -126,11 +126,11 @@ only used for `data-caption`.
 
 ### Examples of sizes
 
-| Markdown | File size | Result |
-|---|---|---|
-| `![Small image](img/small.png)` | 200 × 100 | `<img alt="Small image" class="image imm" src="img/small.png" width="100" />` |
-| `![Sized](img/wide.png){: width=400 .shadow }` | 1200 × 300 | `<img alt="Sized" class="shadow image imm" src="img/wide.png" width="400" />` |
-| `![Missing](nope.png)` | file not found | `<img alt="Missing" class="image" src="nope.png" />` |
+| Markdown                                       | File size      | Result                                                                        |
+| ---------------------------------------------- | -------------- | ----------------------------------------------------------------------------- |
+| `![Small image](img/small.png)`                | 200 × 100      | `<img alt="Small image" class="image imm" src="img/small.png" width="100" />` |
+| `![Sized](img/wide.png){: width=400 .shadow }` | 1200 × 300     | `<img alt="Sized" class="shadow image imm" src="img/wide.png" width="400" />` |
+| `![Missing](nope.png)`                         | file not found | `<img alt="Missing" class="image" src="nope.png" />`                          |
 
 ## Rewriting the path
 
@@ -158,14 +158,14 @@ The cache uses the local file path (after `repl_path`) as its key.
 
 ## Options
 
-| Option | Type | Default | Meaning |
-|---|---|---|---|
-| `find` | str | `""` | Text to replace in the image path. Nothing is replaced when empty. |
-| `repl_path` | str | `""` | Replacement for `find` when building the local file path. |
-| `repl_url` | str | `""` | Replacement for `find` when building the `src` URL. |
-| `alt_figure` | bool | `false` | Wrap the result in `<figure>` with the alt text as `<figcaption>`. |
-| `cache` | str | `""` | Path of a JSON file that stores image sizes between runs. The file is read and rewritten for every handled image. |
-| `lazy` | bool | `false` | Add `loading="lazy"` to the `<img>`. |
+| Option       | Type | Default | Meaning                                                                                                           |
+| ------------ | ---- | ------- | ----------------------------------------------------------------------------------------------------------------- |
+| `find`       | str  | `""`    | Text to replace in the image path. Nothing is replaced when empty.                                                |
+| `repl_path`  | str  | `""`    | Replacement for `find` when building the local file path.                                                         |
+| `repl_url`   | str  | `""`    | Replacement for `find` when building the `src` URL.                                                               |
+| `alt_figure` | bool | `false` | Wrap the result in `<figure>` with the alt text as `<figcaption>`.                                                |
+| `cache`      | str  | `""`    | Path of a JSON file that stores image sizes between runs. The file is read and rewritten for every handled image. |
+| `lazy`       | bool | `false` | Add `loading="lazy"` to the `<img>`.                                                                              |
 
 ## Configuration example
 
