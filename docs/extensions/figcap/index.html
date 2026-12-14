@@ -1397,11 +1397,11 @@ definition-list caption into a figure.</p>
 </ul>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
+</div>
 <p>The figure stays inside the paragraph that Python-Markdown creates for the
 image, so the output has <code>&lt;figure&gt;</code> inside <code>&lt;p&gt;</code>. Browsers display this, but
 it is not valid HTML. Use the definition-list form below if you need a
 figure outside a paragraph.</p>
-</div>
 <h3 id="how-it-works">How it works<a class="headerlink" href="#how-it-works" title="Permanent link">&para;</a></h3>
 <p>The extension registers its own inline pattern under the name <code>image_link</code>,
 which replaces Python-Markdown's standard pattern for <code>![alt](src "title")</code>.

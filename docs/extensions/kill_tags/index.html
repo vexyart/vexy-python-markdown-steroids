@@ -1481,16 +1481,16 @@ built HTML:</p>
 </table>
 <div class="admonition warning">
 <p class="admonition-title"><code>normalize</code> adds a document wrapper</p>
+</div>
 <p><code>html5lib</code> builds a full document, so with <code>normalize: true</code> the output is
 wrapped in <code>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;…&lt;/body&gt;&lt;/html&gt;</code>. Leave it off when the
 output is inserted into a page, as in MkDocs.</p>
-</div>
 <div class="admonition note">
 <p class="admonition-title">Empty elements with attributes are kept</p>
+</div>
 <p>An empty element that has any attribute, such as <code>&lt;div class="spacer"&gt;&lt;/div&gt;</code>
 or <code>&lt;p id="x"&gt;&lt;/p&gt;</code>, is not removed by <code>kill_empty</code>. An element that only
 contains an image with a <code>src</code> is kept for the same reason.</p>
-</div>
 <h2 id="configuration-examples">Configuration examples<a class="headerlink" href="#configuration-examples" title="Permanent link">&para;</a></h2>
 <p>MkDocs:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nt">markdown_extensions</span><span class="p">:</span>

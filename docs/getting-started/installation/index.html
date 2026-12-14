@@ -1415,18 +1415,16 @@ To try it in a one-off build without installing:</p>
 </code></pre></div>
 <h2 id="install-from-source">Install from source<a class="headerlink" href="#install-from-source" title="Permanent link">&para;</a></h2>
 <ol>
-<li>
-<p>Clone the repository:</p>
+<li>Clone the repository:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/vexyart/vexy-python-markdown-steroids.git
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nb">cd</span><span class="w"> </span>vexy-python-markdown-steroids
 </code></pre></div>
-</li>
-<li>
-<p>Install it with the development tools:</p>
+<ol>
+<li>Install it with the development tools:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>uv<span class="w"> </span>sync<span class="w"> </span>--extra<span class="w"> </span>dev
 </code></pre></div>
-</li>
-</ol>
 <p>The version comes from the latest <code>vX.Y.Z</code> git tag through <code>hatch-vcs</code>.</p>
 <h2 id="check-the-installation">Check the installation<a class="headerlink" href="#check-the-installation" title="Permanent link">&para;</a></h2>
 <p>The import name is <code>mdx_steroids</code>, not the PyPI name:</p>
@@ -1440,11 +1438,11 @@ To try it in a one-off build without installing:</p>
 </code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Video sizes in <code>img_smart</code></p>
+</div>
 <p><code>img_smart</code> reads video dimensions with the <code>pyav</code> plugin of <code>imageio</code>.
 That plugin needs the <code>av</code> package, which is not installed automatically.
 Without it, videos get no width. Install it with <code>pip install av</code> if you
 need video sizes.</p>
-</div>
 
 
 
