@@ -60,17 +60,23 @@ License: [BSD 3-clause](https://opensource.org/licenses/BSD-3-Clause)
 from __future__ import annotations
 
 import re
+from html import escape
 from re import Pattern
 
+import markdown
 from markdown import Extension
 from markdown.preprocessors import Preprocessor
-
 from pymdownx.slugs import slugify
-
 
 __version__ = "0.5.0"
 
 WIKI_LINK_RE: Pattern[str] = re.compile(r"\[\[([^\[\]\n]+)\]\]")
+WIKI_IMAGE_RE = re.compile(
+    r"https://(?:github\.com/([\w-]+/[\w.-]+)/blob/|raw\.githubusercontent\.com/)"
+    r"([^/\s<>\\`|?#]+/[^\s<>\\`|?#]+\.(?:png|jpe?g|gif)(?:[?#][^\s<>\\`|]*)?)"
+    r"\|alt=([^|]*)",
+    re.IGNORECASE | re.ASCII,
+)
 
 
 class WikiLinksProcessor(Preprocessor):
@@ -79,6 +85,22 @@ class WikiLinksProcessor(Preprocessor):
         self.config = config
 
     def build_url(self, match: re.Match[str]) -> str:
+        if image := WIKI_IMAGE_RE.fullmatch(match.group(1)):
+            # An escaped opening bracket must not become an escaped image marker.
+            start = match.start()
+            while start and match.string[start - 1] == "\\":
+                start -= 1
+            if (match.start() - start) % 2:
+                return match.group(0)
+
+            repo, path, alt = image.groups()
+            if repo:
+                path = f"{repo}/{path}"
+            # Keep backticks and backslashes literal during inline processing.
+            alt = escape(alt, quote=False).replace("\\", "&#92;").replace("`", "&#96;")
+            src = "https://raw.githubusercontent.com/" + escape(path, quote=False)
+            return f"![{alt}](<{src}>)"
+
         base_url = self.config.get("base_url", [""])[0]
         end_url = self.config.get("end_url", [""])[0]
         space_sep = self.config.get("space_sep", ["-"])[0]
