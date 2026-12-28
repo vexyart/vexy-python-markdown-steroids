@@ -28,10 +28,29 @@ This is a [[Wiki Link]].
 <p>This is a <a href="/kb/Wiki_Link.html">Wiki Link</a>.</p>
 ```
 
+## GitHub wiki images
+
+Add `|alt=` and a description to embed a PNG, JPEG or GIF from a GitHub
+repository. This example uses a PNG file in the `img` directory.
+
+```markdown
+[[https://github.com/USERNAME/REPOSITORY/blob/main/img/octocat.png|alt=octocat]]
+```
+
+The resulting image points to the raw file on `raw.githubusercontent.com`.
+
+```html
+<p><img alt="octocat" src="https://raw.githubusercontent.com/USERNAME/REPOSITORY/main/img/octocat.png" /></p>
+```
+
+HTTPS URLs on `raw.githubusercontent.com` also work directly. The page link
+options below do not affect images. Without `|alt=`, the text remains a page
+link.
+
 ## How it works
 
 The extension is a preprocessor: it rewrites the Markdown source before
-Python-Markdown parses it.
+Python-Markdown parses it. The following steps apply to ordinary page links.
 
 1. On every line it finds `[[…]]` where the text inside contains no brackets
    and no line break.

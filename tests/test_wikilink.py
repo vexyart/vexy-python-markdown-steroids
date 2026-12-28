@@ -1,9 +1,14 @@
 # this_file: tests/test_wikilink.py
 import markdown
 import pytest
-
+from bs4 import BeautifulSoup
 
 TEST_CASES = [
+    (
+        "[[https://github.com/USERNAME/REPOSITORY/blob/main/img/octocat.png|alt=octocat]]",
+        {"base_url": "/wiki/", "end_url": ".html"},
+        "![octocat](https://raw.githubusercontent.com/USERNAME/REPOSITORY/main/img/octocat.png)",
+    ),
     (
         "This is a [[Simple Link]].",
         {"base_url": "/wiki/", "end_url": "/"},
@@ -35,6 +40,47 @@ TEST_CASES = [
         "[Single Word](Single-Word)",
     ),
 ]
+
+
+def test_wiki_image_preserves_url_and_alt_text():
+    url = "https://raw.githubusercontent.com/wiki/user/repo/pic(1).JPEG?a=1&b=2#top"
+    alt = 'Two "cats" & <dogs> `here`' + "\\"
+    source = f"[[Home]] [[{url}|alt={alt}]] ![other](other.gif)"
+    html = markdown.markdown(source, extensions=["mdx_steroids.wikilink"])
+    doc = BeautifulSoup(html, "html.parser")
+    assert doc.a["href"] == "/Home/"
+    assert [img.attrs for img in doc.find_all("img")] == [
+        {"alt": alt, "src": url},
+        {"alt": "other", "src": "other.gif"},
+    ]
+
+
+@pytest.mark.parametrize("slashes", [1, 2])
+def test_wiki_image_escaping(slashes):
+    prefix = "\\" * slashes
+    url = "https://raw.githubusercontent.com/wiki/user/repo/pic.gif"
+    source = f"{prefix}[[{url}|alt=]]"
+    expected = source if slashes == 1 else f"{prefix}![]({url})"
+    html = markdown.markdown(source, extensions=["mdx_steroids.wikilink"])
+    assert html == markdown.markdown(expected)
+
+
+@pytest.mark.parametrize(
+    "target",
+    [
+        "Page Name|Label",
+        "Photo.png|alt=Example",
+        "https://github.com/user/repo/blob/main/image.jpg",
+        "https://github.com/user/repo/blob/image.jpg|alt=Example",
+        "https://github.com/user/repo/blob/main/README.md|alt=Example",
+        "https://github.com.example.org/user/repo/blob/main/image.png|alt=Example",
+        "javascript:example.png|alt=Example",
+    ],
+)
+def test_non_image_wikilinks_remain_links(target):
+    html = markdown.markdown(f"[[{target}]]", extensions=["mdx_steroids.wikilink"])
+    assert html.startswith('<p><a href="/')
+    assert "<img" not in html
 
 
 @pytest.mark.parametrize("md_input, config, expected_part", TEST_CASES)
